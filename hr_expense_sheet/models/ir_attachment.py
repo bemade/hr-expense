@@ -8,6 +8,9 @@ class IrAttachment(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        # Keep expense report attachments synchronized with their expense lines.
+        # When an attachment is created for an expense belonging to a report, create
+        # the corresponding attachment for the expense report.
         attachments = super().create(vals_list)
         for attachment in attachments.filtered(
             lambda x: x.res_model == "hr.expense" and x.res_id
@@ -23,6 +26,9 @@ class IrAttachment(models.Model):
         return attachments
 
     def unlink(self):
+        # Keep expense report attachments synchronized with their expense lines.
+        # When an attachment linked to an expense is removed, remove the corresponding
+        # attachment from the expense report as well.
         attachments_to_unlink = self.env["ir.attachment"]
         expenses_attachments = self.filtered(lambda x: x.res_model == "hr.expense")
         if expenses_attachments:

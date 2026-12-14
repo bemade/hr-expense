@@ -1,0 +1,195 @@
+# Translation of Odoo Server.
+# French terms for JavaScript and Python strings only (code entries).
+# Database terms (views, fields, menus) are loaded on Durpro by durpro_i18n_fr.
+# This file contains the translation of the following modules:
+# 	* hr_expense_sheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 13:20+0000\n"
+"PO-Revision-Date: 2026-12-14 13:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense_sheet.py:0
+msgid "%(date_from)s - %(date_to)s"
+msgstr "%(date_from)s - %(date_to)s"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense_sheet.py:0
+msgid ""
+"All expenses in an expense report must have the same 'paid by' criteria."
+msgstr "Toutes les dépenses d'une note de frais doivent avoir le même critère « Payé par »."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense_sheet.py:0
+msgid "An expense report must contain only lines from the same company."
+msgstr "Une note de frais ne peut contenir que des lignes de la même société."
+
+#. module: hr_expense_sheet
+#. odoo-javascript
+#: code:addons/hr_expense_sheet/static/src/views/list.xml:0
+msgid "Approve"
+msgstr "Approuver"
+
+#. module: hr_expense_sheet
+#. odoo-javascript
+#: code:addons/hr_expense_sheet/static/src/views/create_report_button.xml:0
+#: code:addons/hr_expense_sheet/static/src/views/list.xml:0
+msgid "Create Report"
+msgstr "Créer une note de frais"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/wizard/hr_expense_approve_duplicate.py:0
+msgid "Duplicate Expense"
+msgstr "Dépense en double"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense_sheet.py:0
+msgid "Expenses"
+msgstr "Dépenses"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "Expenses with a similar receipt to %(other_expense_name)s"
+msgstr "Dépenses avec un reçu semblable à %(other_expense_name)s"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "New Expense Report, paid by %(paid_by)s"
+msgstr "Nouvelle note de frais, payée par %(paid_by)s"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "New Expense Reports"
+msgstr "Nouvelles notes de frais"
+
+#. module: hr_expense_sheet
+#. odoo-javascript
+#: code:addons/hr_expense_sheet/static/src/views/list.xml:0
+msgid "Submit"
+msgstr "Soumettre"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/ir_actions_report.py:0
+msgid ""
+"The attachment (%(attachment_name)s) has not been added to the report due to"
+" the following error: '%(error)s'"
+msgstr "La pièce jointe (%(attachment_name)s) n'a pas été ajoutée au rapport à cause de l'erreur suivante : « %(error)s »"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense_sheet.py:0
+msgid ""
+"This expense report is empty. You cannot submit or approve an empty expense "
+"report."
+msgstr "Cette note de frais est vide. Vous ne pouvez ni soumettre ni approuver une note de frais vide."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "You are not authorized to edit this expense."
+msgstr "Vous n'êtes pas autorisé à modifier cette dépense."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "You can not create report without category."
+msgstr "Vous ne pouvez pas créer une note de frais sans catégorie."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense_sheet.py:0
+msgid "You cannot add expenses of another employee."
+msgstr "Vous ne pouvez pas ajouter les dépenses d'un autre employé."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense_sheet.py:0
+msgid "You cannot delete a posted or paid expense."
+msgstr "Vous ne pouvez pas supprimer une dépense comptabilisée ou payée."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/account_move.py:0
+msgid ""
+"You cannot delete only some entries linked to an expense report. All entries"
+" must be deleted at the same time."
+msgstr "Vous ne pouvez pas supprimer seulement certaines des écritures liées à une note de frais. Toutes les écritures doivent être supprimées en même temps."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense_sheet.py:0
+msgid ""
+"You cannot remove all expenses from a submitted, approved or paid expense "
+"report."
+msgstr "Vous ne pouvez pas retirer toutes les dépenses d'une note de frais soumise, approuvée ou payée."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "You cannot report expenses for different companies in the same report."
+msgstr "Vous ne pouvez pas déclarer des dépenses de sociétés différentes dans la même note de frais."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "You cannot report expenses for different employees in the same report."
+msgstr "Vous ne pouvez pas déclarer des dépenses d'employés différents dans la même note de frais."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "You cannot report the expenses without amount!"
+msgstr "Vous ne pouvez pas déclarer des dépenses sans montant !"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "You cannot report twice the same line!"
+msgstr "Vous ne pouvez pas déclarer deux fois la même ligne !"
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid ""
+"You cannot set the expense total in currency to 0 if it's linked to a "
+"report."
+msgstr "Vous ne pouvez pas mettre à 0 le total en devise d'une dépense liée à une note de frais."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "You cannot set the expense total to 0 if it's linked to a report."
+msgstr "Vous ne pouvez pas mettre à 0 le total d'une dépense liée à une note de frais."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense_sheet.py:0
+msgid ""
+"You do not have the rights to add or remove any expenses on an approved or "
+"paid expense report."
+msgstr "Vous n'avez pas les droits pour ajouter ou retirer des dépenses d'une note de frais approuvée ou payée."
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "You have no expense to report"
+msgstr "Vous n'avez aucune dépense à déclarer"

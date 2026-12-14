@@ -198,6 +198,17 @@ class HrExpenseSheet(models.Model):
         compute="_compute_is_multiple_currency",
     )
     # === Account fields === #
+    payment_state = fields.Selection(
+        selection=lambda self: self.env["account.move"]
+        ._fields["payment_state"]
+        ._description_selection(self.env),
+        string="Payment Status",
+        compute="_compute_payment_state",
+        store=True,
+        readonly=True,
+        copy=False,
+        tracking=True,
+    )
     payment_mode = fields.Selection(
         related="expense_line_ids.payment_mode",
         string="Paid By",
@@ -296,18 +307,11 @@ class HrExpenseSheet(models.Model):
         for sheet in self:
             sheet.untaxed_amount = sum(sheet.expense_line_ids.mapped("untaxed_amount"))
 
-    @api.depends("expense_line_ids.amount_residual", "expense_line_ids.account_move_id")
+    @api.depends("account_move_ids.amount_residual")
     def _compute_amount_residual(self):
-        # The lines of a report share one journal entry and each line's
-        # amount_residual is that whole entry's residual: sum it per entry,
-        # not per line, or a 3-line report shows 3 times what is due.
         for sheet in self:
-            lines = sheet.expense_line_ids
-            moves = lines.account_move_id
-            sheet.amount_residual = sum(moves.mapped("amount_residual")) + sum(
-                lines.filtered(lambda e: not e.account_move_id).mapped(
-                    "amount_residual"
-                )
+            sheet.amount_residual = sum(
+                sheet.account_move_ids.mapped("amount_residual")
             )
 
     @api.depends("selectable_payment_method_line_ids")
@@ -348,6 +352,8 @@ class HrExpenseSheet(models.Model):
                 sheet.state = "in_payment"
             elif all(expense.state == "paid" for expense in expenses):
                 sheet.state = "paid"
+            elif all(expense.state in ("posted", "paid") for expense in expenses):
+                sheet.state = "posted"
             elif all(expense.state == "refused" for expense in expenses):
                 sheet.state = "refused"
             # Patch Durpro : les branches ci-dessus supposent un état
@@ -399,6 +405,38 @@ class HrExpenseSheet(models.Model):
                 any(sheet.expense_line_ids.mapped("is_multiple_currency"))
                 or len(sheet.expense_line_ids.mapped("currency_id")) > 1
             )
+
+    @api.depends("expense_line_ids.account_move_id.payment_state")
+    def _compute_payment_state(self):
+        for sheet in self:
+            moves = sheet.expense_line_ids.account_move_id
+            if sheet.payment_mode == "company_account":
+                if moves.filtered(lambda move: move.state != "draft"):
+                    # when the sheet is paid by the company, the state/amount of the
+                    # related account_move_ids are not relevant unless all moves have
+                    # been reversed
+                    if moves - moves.filtered("reversal_move_ids"):
+                        sheet.payment_state = "paid"
+                    else:
+                        sheet.payment_state = "reversed"
+                else:
+                    payment_states = set(moves.mapped("payment_state"))
+                    if len(payment_states) <= 1:  # If only 1 move or only one state
+                        sheet.payment_state = (
+                            payment_states.pop() if payment_states else "not_paid"
+                        )
+                    elif (
+                        "partial" in payment_states or "paid" in payment_states
+                    ):  # else if any are (partially) paid
+                        sheet.payment_state = "partial"
+                    else:
+                        sheet.payment_state = "not_paid"
+            else:
+                # Only one move is created when the expenses are paid by the employee
+                if moves.filtered(lambda move: move.state == "posted"):
+                    sheet.payment_state = moves[:1].payment_state
+                else:
+                    sheet.payment_state = "not_paid"
 
     @api.depends("employee_id")
     def _compute_can_reset(self):
@@ -495,9 +533,8 @@ class HrExpenseSheet(models.Model):
     def _check_payment_mode(self):
         for sheet in self.filtered(lambda x: x.expense_line_ids):
             expenses = sheet.mapped("expense_line_ids")
-            if any(
-                expense.payment_mode != expense[:1].payment_mode for expense in expenses
-            ):
+            payment_modes = set(expenses.mapped("payment_mode"))
+            if len(payment_modes) > 1:
                 raise ValidationError(
                     self.env._(
                         "All expenses in an expense report must have the same "
@@ -688,9 +725,8 @@ class HrExpenseSheet(models.Model):
             if expense_report.state == "submitted":
                 expense_report.activity_schedule(
                     "hr_expense_sheet.mail_act_expense_approval",
-                    user_id=expense_report.sudo()
-                    ._get_default_responsible_for_approval()
-                    .id
+                    user_id=expense_report.manager_id.id
+                    or expense_report.sudo()._get_default_responsible_for_approval().id
                     or self.env.user.id,
                 )
             elif expense_report.state == "approved":
@@ -797,13 +833,16 @@ class HrExpenseSheet(models.Model):
             sheet.accounting_date = sheet._geet_default_accounting_date()
         sheets._do_create_moves()
 
+    def action_register_payment(self):
+        return self.expense_line_ids.action_pay()
+
     def action_reset(self):
         self.expense_line_ids.action_reset()
         self._do_reset_approval()
 
     def action_open_expense_view(self):
         self.ensure_one()
-        return self.expense_line_ids._get_records_action()
+        return self.expense_line_ids._get_records_action(name=self.env._("Expenses"))
 
     def action_open_account_moves(self):
         self.ensure_one()

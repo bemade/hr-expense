@@ -21,6 +21,18 @@ def pre_init_hook(env):
     # table, il n'y a rien a convertir (voir le commit de vendoring).
     if not table_exists(env.cr, "hr_expense_sheet"):
         return
+    # Create sheet_id column + fill (related to https://github.com/OCA/OpenUpgrade/blob/c402d59cd518dadbabd7d6410d488ee3e81e795c/openupgrade_scripts/scripts/hr_expense/19.0.2.1/pre-migration.py#L12)
+    if not column_exists(env.cr, "hr_expense", "sheet_id"):
+        env.cr.execute(
+            "ALTER TABLE hr_expense ADD COLUMN IF NOT EXISTS sheet_id integer"
+        )
+        env.cr.execute(
+            """
+            UPDATE hr_expense
+            SET sheet_id = former_sheet_id
+            WHERE former_sheet_id IS NOT NULL
+            """
+        )
     # Change states
     env.cr.execute(
         "UPDATE hr_expense_sheet SET state = 'submitted' WHERE state = 'submit'"
@@ -47,7 +59,9 @@ def pre_init_hook(env):
             """
             UPDATE hr_expense_sheet
             SET state = 'paid'
-            WHERE state = 'post' AND payment_state IN ('paid', 'reversed')
+            WHERE (
+                state = 'post' AND payment_state IN ('paid', 'reversed')
+            ) OR state = 'done'
             """
         )
     env.cr.execute(

@@ -74,7 +74,7 @@ class HrExpense(models.Model):
             elif len(employees) > 1:
                 item.sheet_id = False
 
-    @api.constrains("payment_mode")
+    @api.constrains("sheet_id", "payment_mode")
     def _check_payment_mode(self):
         self.sheet_id._check_payment_mode()
 

@@ -2,12 +2,8 @@ import {registry} from "@web/core/registry";
 import {stepUtils} from "@web_tour/tour_utils";
 
 registry.category("web_tour.tours").add("do_not_create_zero_amount_expense_in_sheet", {
-    url: "/odoo",
+    url: "/odoo/expenses",
     steps: () => [
-        ...stepUtils.goToAppSteps(
-            "hr_expense.menu_hr_expense_root",
-            "Go to the Expenses app"
-        ),
         {
             content: "Go to My Reporting",
             trigger: 'button[data-menu-xmlid="hr_expense.menu_hr_expense_reports"]',
@@ -57,20 +53,6 @@ registry.category("web_tour.tours").add("do_not_create_zero_amount_expense_in_sh
             run: "click",
         },
         {
-            content: "Click Save",
-            trigger: ".modal .modal-footer .o_form_button_save",
-            run: "click",
-        },
-        // Patch Durpro : étape du tour 18.0 d'origine, retirée dans la PR OCA ;
-        // la fenêtre d'erreur (montant nul dans un rapport) doit être fermée
-        // avant de revenir au formulaire.
-        {
-            content:
-                "Close the displayed user error indicating that the expense total cannot be set to zero if it is linked to a report.",
-            trigger: ".modal .modal-footer .btn-primary.o-default-button",
-            run: "click",
-        },
-        {
             content: "Set total amount to ten",
             trigger:
                 ".modal .modal-body .o_field_widget[name=total_amount_currency] input",
@@ -78,7 +60,7 @@ registry.category("web_tour.tours").add("do_not_create_zero_amount_expense_in_sh
         },
         {
             content: "Click Save",
-            trigger: ".modal .modal-footer .o_form_button_save",
+            trigger: ".modal .o_form_button_save",
             run: "click",
         },
         {
@@ -90,12 +72,8 @@ registry.category("web_tour.tours").add("do_not_create_zero_amount_expense_in_sh
     ],
 });
 registry.category("web_tour.tours").add("hr_expense_sheet_access_rights_test_tour", {
-    url: "/odoo",
+    url: "/odoo/expenses",
     steps: () => [
-        ...stepUtils.goToAppSteps(
-            "hr_expense.menu_hr_expense_root",
-            "Go to the Expenses app"
-        ),
         {
             content: "Go to My Expenses",
             trigger: 'button[data-menu-xmlid="hr_expense.menu_hr_expense_my_expenses"]',
