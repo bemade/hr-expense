@@ -6,6 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 13:21+0000\n"
+"PO-Revision-Date: 2026-12-14 13:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -179,6 +181,7 @@ msgstr ""
 #. module: hr_expense_sheet
 #. odoo-javascript
 #: code:addons/hr_expense_sheet/static/src/views/create_report_button.xml:0
+#: code:addons/hr_expense_sheet/static/src/views/list.xml:0
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_view_form
 msgid "Create Report"
 msgstr ""
@@ -221,6 +224,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_account_payment__display_name
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_department__display_name
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_approve_duplicate__display_name
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__display_name
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_ir_actions_report__display_name
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_ir_attachment__display_name
@@ -241,6 +245,12 @@ msgid "Draft"
 msgstr ""
 
 #. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/wizard/hr_expense_approve_duplicate.py:0
+msgid "Duplicate Expense"
+msgstr ""
+
+#. module: hr_expense_sheet
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense__employee_id
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__employee_id
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_sheet_view_search
@@ -258,6 +268,11 @@ msgstr ""
 #: model:mail.activity.type,name:hr_expense_sheet.mail_act_expense_approval
 #: model:mail.activity.type,summary:hr_expense_sheet.mail_act_expense_approval
 msgid "Expense Approval"
+msgstr ""
+
+#. module: hr_expense_sheet
+#: model:ir.model,name:hr_expense_sheet.model_hr_expense_approve_duplicate
+msgid "Expense Approve Duplicate"
 msgstr ""
 
 #. module: hr_expense_sheet
@@ -435,6 +450,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_account_payment__id
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_department__id
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense__id
+#: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_approve_duplicate__id
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__id
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_ir_actions_report__id
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_ir_attachment__id
@@ -1019,6 +1035,20 @@ msgstr ""
 #. odoo-python
 #: code:addons/hr_expense_sheet/models/hr_expense.py:0
 msgid "You cannot report twice the same line!"
+msgstr ""
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid ""
+"You cannot set the expense total in currency to 0 if it's linked to a "
+"report."
+msgstr ""
+
+#. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense.py:0
+msgid "You cannot set the expense total to 0 if it's linked to a report."
 msgstr ""
 
 #. module: hr_expense_sheet
