@@ -912,15 +912,24 @@ class TestHrExpenseSheetMisc(TestHrExpenseSheetCommon):
         )
         self.assertEqual(payment_wizard.amount, 440)
         payment_wizard.action_create_payments()
+        # « paid » with Invoicing only, « in_payment » when the Accounting app
+        # (account_accountant) is installed and the payment isn't reconciled.
+        paid_state = expense_sheet.account_move_ids[:1]._get_invoice_in_payment_state()
         self.assertRecordValues(
             expense_sheet,
-            [{"amount_residual": 0, "payment_state": "paid", "state": "paid"}],
+            [
+                {
+                    "amount_residual": 0,
+                    "payment_state": paid_state,
+                    "state": paid_state,
+                }
+            ],
         )
         self.assertRecordValues(
             expense_sheet.expense_line_ids,
             [
-                {"amount_residual": 0, "state": "paid"},
-                {"amount_residual": 0, "state": "paid"},
+                {"amount_residual": 0, "state": paid_state},
+                {"amount_residual": 0, "state": paid_state},
             ],
         )
 
