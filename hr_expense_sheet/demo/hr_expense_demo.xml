@@ -6,9 +6,6 @@
         <field name="employee_id" ref="hr.employee_admin" />
         <field name="state">approved</field>
     </record>
-    <record id="hr_expense.travel_by_air_expense" model="hr.expense">
-        <field name="sheet_id" ref="travel_ny_sheet" />
-    </record>
     <record id="hr_expense.hotel_bill_expense" model="hr.expense">
         <field name="sheet_id" ref="travel_ny_sheet" />
     </record>

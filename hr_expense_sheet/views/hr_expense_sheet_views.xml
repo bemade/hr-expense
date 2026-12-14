@@ -60,6 +60,15 @@
                     decoration-danger="state == 'refused'"
                     widget="badge"
                 />
+                <field
+                    name="payment_state"
+                    optional="show"
+                    decoration-info="payment_state in ('partial','in_payment')"
+                    decoration-success="payment_state == 'paid'"
+                    decoration-danger="payment_state in ('reversed','not_paid')"
+                    widget="badge"
+                    invisible="state in ['draft', 'submitted', 'refused']"
+                />
             </list>
         </field>
     </record>
@@ -97,6 +106,14 @@
                         class="oe_highlight o_expense_sheet_post"
                         invisible="state != 'approved'"
                         groups="account.group_account_invoice"
+                    />
+                    <button
+                        name="action_register_payment"
+                        string="Pay"
+                        type="object"
+                        class="oe_highlight"
+                        groups="account.group_account_invoice"
+                        invisible="payment_mode != 'own_account' or amount_residual &lt;= 0 or payment_state not in ('not_paid', 'partial')"
                     />
                     <button
                         name="action_refuse"
@@ -178,6 +195,23 @@
                             />
                         </button>
                     </div>
+                    <widget
+                        name="web_ribbon"
+                        title="Paid"
+                        bg_color="text-bg-success"
+                        invisible="payment_state != 'paid'"
+                    />
+                    <widget
+                        name="web_ribbon"
+                        title="Partial"
+                        bg_color="text-bg-info"
+                        invisible="payment_state != 'partial'"
+                    />
+                    <widget
+                        name="web_ribbon"
+                        title="In Payment"
+                        invisible="payment_state != 'in_payment'"
+                    />
                     <div class="oe_title">
                         <label for="name" class="oe_edit_only" />
                         <h1>
@@ -260,7 +294,6 @@
                                     'default_company_id': company_id,
                                     'default_employee_id': employee_id,
                                     'default_payment_mode': payment_mode or 'own_account',
-                                    'check_total_amount_not_zero': True,
                                 }"
                                 readonly="not is_editable"
                                 force_save="1"
@@ -371,7 +404,6 @@
                                 <field
                                     name="total_amount"
                                     nolabel="1"
-                                    readonly="1"
                                     class="oe_subtotal_footer_separator"
                                 />
                                 <field
